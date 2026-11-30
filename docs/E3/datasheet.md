@@ -3,7 +3,7 @@
 **Observatorio de Servicios Psicológicos · Colima: capa Oro**
 
 Formato basado en *Datasheets for Datasets* (Gebru et al., 2021).
-Versión: 2026-11-24 · Licencia: **CC BY 4.0** (ver la sección 8).
+Versión: 2026-11-30 · Licencia: **CC BY 4.0** (ver la sección 8).
 
 ## 1. Motivación
 
@@ -20,7 +20,7 @@ Versión: 2026-11-24 · Licencia: **CC BY 4.0** (ver la sección 8).
 | `factores_suicidio.csv` | año × trimestre × sexo × grupo de edad × zona | 137 | 2018 a 2023 |
 | `municipios_colima.csv` | municipio | 10 | Censo 2020; DENUE 2026 |
 | `localidades_colima.csv` | localidad de 500 habitantes o más | 65 | Censo 2020; DENUE 2026 |
-| `consultorios_psicologia_geo.csv` / `.geojson` | establecimiento | 117 | DENUE, captura 2026-11-23 |
+| `consultorios_psicologia_geo.csv` / `.geojson` | establecimiento | 117 | DENUE, captura 2026-11-26 (columna `fecha_ingesta_max`) |
 | `competencia_centro_colima.csv` | radio | 3 | DENUE 2026 |
 | `pronostico_suicidio_colima.csv` | mes pronosticado | 12 | 2024 |
 | `linaje_oro.csv` | enlace entre Oro y Bronce | 2,191 | — |
@@ -80,11 +80,12 @@ El detalle está en `docs/E1/reporte_limpieza.md`, `docs/E2/ENTREGA.md` y `docs/
 - **Subregistro de suicidios:** algunos se registran como accidentes. Esto es un sesgo conocido de las estadísticas vitales.
 - **Oferta subestimada:** el DENUE no incluye a los psicólogos que atienden en consultorios médicos generales, en instituciones o solo en línea.
 - **Fechas distintas:** el Censo es de 2020 y el DENUE de 2026.
-- **Rezago de la fuente:** el INEGI publica las defunciones con alrededor de 10 meses de retraso.
+- **Rezago de la fuente:** el INEGI publica las defunciones con alrededor de 10 meses de retraso. Al 2026-11-30, el archivo de 2024 todavía no está en la ruta de datos abiertos (el servidor responde una página HTML en lugar del ZIP), así que la serie termina en dic-2023. Cada corrida completa vuelve a buscar los años nuevos y los agrega cuando aparecen (ver `docs/E3/cierre-auditoria.md`, A-01).
 
 ## 7. Mantenimiento
 
 - **Actualización:** el pipeline corre solo todos los días. Cada corrida queda en `data/bitacora/capturas.csv`.
+- **Vigencia de cada tabla:** la fecha real de captura de cada fila está en la columna `fecha_ingesta_max` de Oro; si no coincide con la tabla de la sección 2, manda la columna.
 - **Contacto:** por medio de los issues del repositorio en GitHub.
 - **Versiones:** cada entrega tiene su tag de git (`e1`, `e2`, ...). Una versión vieja del dataset se recupera con `git checkout <tag>`.
 

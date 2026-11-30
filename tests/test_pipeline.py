@@ -157,6 +157,14 @@ def test_denue_normaliza_encabezados_nuevos():
     assert "ageb" in cols and "manzana" in cols
 
 
+def test_denue_conserva_encabezados_historicos():
+    # Regresión (revisión de pares R3): el formato anterior al 2026-11-25 no debe cambiar.
+    historico = pd.DataFrame(columns=["clee", "codigo_act", "cve_ent", "cve_mun", "per_ocu", "latitud",
+                                      "longitud", "fecha_alta", "tipoCenCom", "ageb", "manzana"])
+    cols = list(extraer_denue.normalizar_columnas(historico).columns)
+    assert cols == list(historico.columns)
+
+
 def test_denue_falla_claro_si_falta_columna():
     with pytest.raises(ValueError, match="codigo_act"):
         extraer_denue.normalizar_columnas(pd.DataFrame(columns=["CLEE", "OTRA"]))

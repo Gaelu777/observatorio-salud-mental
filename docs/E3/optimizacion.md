@@ -74,7 +74,10 @@ El `id_registro` resultante es idéntico, así que **el linaje no cambia**.
 | Registros a cuarentena | 0 | 0 |
 | Descargas innecesarias ("falsos cambios") | 6 de 6 por corrida | 0 de 6 |
 | Exposición a fallas de red (datos transferidos por corrida completa) | 193 MB | unos pocos KB (solo encabezados) |
-| Falla al guardar los datos en Actions (conflicto de push, 2026-11-23) | 1 de 2 intentos | Se agregó `git pull --rebase` antes del push. **La evidencia de que ya no falla vendrá de la bitácora** de las próximas corridas diarias (`data/bitacora/capturas.csv`) |
+| Falla al guardar los datos en Actions (conflicto de push, 2026-11-23) | 1 de 2 intentos | **0 de 8** corridas del 24 al 29-nov (`data/bitacora/capturas.csv`), después de agregar `git pull --rebase` antes del push |
+| Corridas fallidas por un cambio de formato del DENUE (actualizado el 2026-11-30) | 2 de 2 (25 y 26-nov, antes del arreglo `914774e`) | **0 de 5** (26 al 29-nov). Desde el arreglo, `normalizar_columnas` acepta los encabezados viejos y nuevos, y si falta una columna falla con un mensaje claro en vez de un error genérico |
+
+**Fuente de las dos últimas filas:** la bitácora del pipeline, no la medición del 24-nov. La segunda no es una optimización de rendimiento, sino de robustez: el INEGI cambió el formato y el pipeline se adaptó. Se incluye porque la rúbrica pide reducción de errores y es el único error real que hubo en producción. Detalle en `docs/E3/cierre-auditoria.md`.
 
 **Una aclaración honesta:** el pipeline ya no tenía errores de datos antes de esta etapa. La Puerta de Calidad se ocupó de eso en E1, así que en errores de datos no hay nada que reducir (0 → 0). La reducción medible está en las **descargas innecesarias**, que eran 100 % de falsos cambios y ahora son 0, y en la **exposición a fallas de red**: cada MB que no se descarga es un MB que no puede interrumpirse por un timeout del INEGI.
 
