@@ -9,10 +9,10 @@ Antes de interpretar algo hay que reconocer qué tan completo es lo que se regis
 
 | Integrante | Filas de tiempo | Con duración medida | Periodo cubierto | Lo que hay en git pero no en el PSP |
 |---|---|---|---|---|
-| Gael | 12 | 12 (80 min en total) | Solo el 2026-11-23 | El trabajo del 24-nov (pronóstico de E1, CI, multivariado, tablero, optimización: commits `e8fa98e` a `bd0ff0f`), el del 26-nov (arreglo del DENUE `914774e`, CLAUDE.md, correcciones de la revisión) y el del 30-nov |
+| Gael | 21 | 12 (80 min, todas del 23-nov) | Del 23 al 30-nov | Nada sin fila, pero las 9 filas del 24 al 30-nov se reconstruyeron con las horas de los commits: tienen hora de fin y no tienen duración |
 | Luis | 10 | 5 con hora de inicio y fin (479 min de reloj); ninguna con tiempo neto | Del 12 al 26-nov, con huecos | — |
 
-- **Gael** registró bien el primer día (hora de inicio y fin, sacadas de los commits; ver D8) y **dejó de registrar** después. Las horas de E1 a E3 no existen en el PSP.
+- **Gael** registró bien el primer día (hora de inicio y fin, sacadas de los commits; ver D8) y **dejó de registrar** después. El 30-nov se agregó una fila por sesión de trabajo del 24 al 30-nov, con la hora del commit como fin. Se sabe **cuándo** se trabajó, pero no **cuánto**.
 - **Luis** reconstruyó de memoria lo anterior al 25-nov y lo marcó como estimado o no recordado, que es lo correcto. Desde el 25-nov sí anotó horas reales, pero no las interrupciones, así que no hay `delta_min`.
 - **Consecuencia:** no se pueden calcular la productividad (LOC/h), la densidad de defectos por hora ni comparar el esfuerzo entre etapas. Hacerlo con este registro daría números falsos.
 
@@ -106,4 +106,4 @@ La regla de `CLAUDE.md` dice que la fase debe coincidir con la evidencia de git.
 ## Limitaciones de esta retrospectiva
 
 - Con 12 defectos de un solo integrante, los porcentajes son descriptivos y no permiten inferir nada.
-- El tiempo de E1 a E3 no está registrado, así que la retrospectiva no puede decir cuánto costó cada etapa.
+- La duración del trabajo de E1 a E3 no está registrada (solo las horas de fin), así que la retrospectiva no puede decir cuánto costó cada etapa.

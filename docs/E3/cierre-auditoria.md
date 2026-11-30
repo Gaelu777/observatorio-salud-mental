@@ -16,9 +16,9 @@
 | Severidad | Recibidos | Cerrados | Aceptados | Abiertos |
 |---|---|---|---|---|
 | Crítico | 0 | 0 | 0 | 0 |
-| Mayor | 5 | 2 | 2 | 1 |
+| Mayor | 5 | 3 | 2 | 0 |
 | Menor | 2 | 2 | 0 | 0 |
-| **Total** | **7** | **4** | **2** | **1** |
+| **Total** | **7** | **5** | **2** | **0** |
 
 **Hallazgos críticos abiertos: 0** (criterio del Sello TDL).
 
@@ -28,7 +28,7 @@
 |---|---|---|---|---|---|
 | A-01 | La serie de defunciones termina en dic-2023: unos 35 meses de desfase contra la meta de ≤ 12 meses | Mayor | 1) Se verificó la fuente: el 2026-11-30, una petición de 1 byte a la ruta de 2024 y 2025 devuelve `200 text/html` (una página) en vez del ZIP; la de 2023 devuelve `206 application/x-zip-compressed`. **El INEGI todavía no publica 2024 en datos abiertos.** 2) El extractor ya recorre de 2018 al año en curso en cada corrida completa, así que el año nuevo entra solo cuando se publique. 3) El límite temporal se declaró en el datasheet | `src/extraer_defunciones.py` (`range(ANIO_INICIAL, date.today().year + 1)`), [`datasheet.md`](datasheet.md) §6, commit de este cierre | **Aceptado**: la causa está en la fuente, no en el pipeline |
 | A-02 | La bitácora no tiene 14 días para acreditar disponibilidad ≥ 95 % ni calcular MTBF y MTTR | Mayor | La captura diaria sigue registrando cada corrida. Con los datos que hay (24 al 29-nov) se calculan la disponibilidad, el MTTR y el MTBF, y se declara que la ventana no alcanza los 14 días (ver la tabla de abajo) | `data/bitacora/capturas.csv`, [`ENTREGA.md`](ENTREGA.md) §4 | **Aceptado**: solo el tiempo lo resuelve; la ventana de 14 días se completa el 7-dic |
-| A-03 | El tablero no está publicado: la cliente tiene que ejecutar el proyecto para verlo | Mayor | Se preparó la publicación en Streamlit Community Cloud: `tablero/requirements.txt` propio (commit `5f149b8`). Falta desplegarlo con la cuenta de GitHub del equipo y poner la URL en el README | `tablero/requirements.txt` | **Abierto** |
+| A-03 | El tablero no está publicado: la cliente tiene que ejecutar el proyecto para verlo | Mayor | `tablero/requirements.txt` propio (commit `5f149b8`) y despliegue en Streamlit Community Cloud el 2026-11-30. La URL se agregó al README y a RF-07. Se verificó que carga sin iniciar sesión | https://observatorio-salud-mental-vyrgymlplzflapp2qsupak.streamlit.app/, `README.md`, `docs/requerimientos.md` | **Cerrado** |
 | A-04 | El datasheet decía que el DENUE era del 23-nov, pero Oro tiene la captura del 26-nov | Menor | Se actualizaron la versión y la fecha del datasheet, y se agregó la regla de que manda la columna `fecha_ingesta_max` | [`datasheet.md`](datasheet.md) §2 y §7, commit de este cierre | **Cerrado** |
 | R1 | Faltaban entregables y la lista de revisión de E3 | Mayor | Se crearon `cierre-auditoria.md`, `retrospectiva-psp.md` y `docs/relatoria-E3.md`, y se actualizó la ficha. La lista §5 se marca en [`ENTREGA.md`](ENTREGA.md) antes del tag | Commit de este cierre | **Cerrado** |
 | R2 | La rama `calidad-e3` estaba atrasada respecto de `main` | Mayor | Su commit se trajo a la rama `entrega-e3`, creada desde el `main` del 30-nov (incluye el arreglo del DENUE y las corridas del 27 al 29-nov) | `git log entrega-e3` | **Cerrado** |
@@ -53,5 +53,4 @@ Desde el arreglo (`914774e`) van **5 de 5 corridas exitosas** (26 al 29-nov).
 
 | ID | Qué falta | Quién | Cuándo |
 |---|---|---|---|
-| A-03 | Desplegar el tablero en Streamlit Community Cloud y poner la URL en el README y en `ENTREGA.md` | Gael | Antes del Demo Day (2-dic) |
 | A-02 | Recalcular la disponibilidad con 14 días de bitácora | Gael | 7-dic, para el reporte final |

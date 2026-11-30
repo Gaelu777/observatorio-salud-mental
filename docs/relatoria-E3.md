@@ -23,9 +23,10 @@
 | 2026-11-26 | Revisión entre pares de E3 y del arreglo del DENUE | Luis | `a9ff01e`, `docs/E3/revision-pares.md` |
 | 2026-11-26 | Auditoría interna ISO/IEC 25010 y 25012 (sustituye a la auditoría cruzada, que no se asignó) | Luis | `a9ff01e`, `docs/E3/auditoria-interna.md` |
 | 2026-11-26 | Requirements propio del tablero para publicarlo en Streamlit Community Cloud | Gael | `5f149b8` |
+| 2026-11-30 | Publicación del tablero en Streamlit Community Cloud | Gael | README (URL) |
 | 2026-11-30 | Cierre de auditoría, retrospectiva PSP, prueba de regresión R3, datasheet actualizado, ficha de entrega | Gael | `docs/E3/cierre-auditoria.md`, `docs/E3/retrospectiva-psp.md` |
 
-Horas por actividad: `calidad/tiempo-*.csv`. El tiempo de Gael después del 23-nov **no está registrado** (ver la retrospectiva PSP, sección 1).
+Horas por actividad: `calidad/tiempo-*.csv`. Las sesiones de Gael después del 23-nov se reconstruyeron con las horas de los commits: se conoce la hora de fin, pero no la de inicio ni la duración (ver la retrospectiva PSP, sección 1).
 
 ## 3. Qué decidimos y por qué
 
@@ -44,8 +45,8 @@ Horas por actividad: `calidad/tiempo-*.csv`. El tiempo de Gael después del 23-n
 | **D12** (interfaz) | El 25-nov el INEGI cambió los encabezados del DENUE a mayúsculas y renombró `ageb` y `manzana`. Fallaron las corridas del 25 y 26-nov. Fue el único defecto que **llegó a producción**, y lo detectó la bitácora | `normalizar_columnas` acepta los dos formatos y, si falta una columna, falla con un mensaje claro. MTTR: 8 h 36 min. Desde entonces van 5 de 5 corridas exitosas |
 | Error de medición | La primera medición de la limpieza incluía los 4 s que tarda importar pandas y escondía la mejora (7.7 contra 7.1 s, diferencia no significativa) | El cronómetro arranca después de las importaciones: 3.43 contra 2.54 s, p = 0.0004 |
 | La huella con ETag no servía | 4 de 6 archivos se seguían descargando porque cada servidor del INEGI da su propio ETag | Regla de tamaño + ETag conocido o fecha a ≤ 10 min. Cada ETag nuevo se aprende solo después de confirmar el SHA-256 |
-| La auditoría cruzada no ocurrió | No se asignó un equipo auditor | Auditoría interna con 4 hallazgos (3 mayores y 1 menor). Su cierre: 1 cerrado, 2 aceptados y 1 abierto (el tablero sin publicar) |
-| El PSP se dejó de llenar | Gael registró solo el 23-nov; Luis tuvo que reconstruir de memoria y gastó 350 min en eso | Acción 1 de la retrospectiva: registrar al terminar cada sesión a partir del 30-nov |
+| La auditoría cruzada no ocurrió | No se asignó un equipo auditor | Auditoría interna con 4 hallazgos (3 mayores y 1 menor). Su cierre: 2 cerrados (incluye el tablero, publicado el 30-nov) y 2 aceptados |
+| El PSP se dejó de llenar | Gael registró al momento solo el 23-nov (después se reconstruyó con git, sin duraciones); Luis tuvo que reconstruir de memoria y gastó 350 min en eso | Acción 1 de la retrospectiva: registrar al terminar cada sesión a partir del 30-nov |
 | La bitácora no alcanza 14 días | La captura diaria empezó el 23-nov | Se reporta lo que hay (83.3 % en 6 días) y se declara que no cumple el umbral del Sello |
 
 ## 5. Qué aprendimos

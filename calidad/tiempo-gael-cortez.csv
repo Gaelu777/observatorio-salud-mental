@@ -11,3 +11,12 @@ fecha,inicio,fin,interrupcion_min,delta_min,fase,actividad,comentarios
 2026-11-23,11:25,11:30,0,5,Codigo,E2: extractor Marco Geoestadistico + analisis GeoPandas + mapas,Sesion con asistente IA
 2026-11-23,11:30,11:32,0,2,Pruebas,Revision visual de mapas y prueba del verificador con linaje corrupto (D9 D10),
 2026-11-23,11:32,11:35,0,3,Documentacion,Etica de datos ENTREGA E2 y relatoria,Sesion con asistente IA
+2026-11-24,,03:06,,,Codigo,"CI (ruff, pytest, pip-audit, gitleaks), pronostico E1, analisis multivariado, tablero, diccionario Oro y datasheet","Reconstruido de git: fin = hora de los commits e8fa98e, c3097c5 y 5ede075 (los tres a las 03:06). Inicio, duracion e interrupciones no registrados. Sesion con asistente IA"
+2026-11-24,,03:40,,,Codigo,"Optimizacion medida de captura y limpieza; guia COMO-EJECUTAR","Reconstruido de git: fin = hora del commit bd0ff0f. Inicio, duracion e interrupciones no registrados. Sesion con asistente IA"
+2026-11-24,,09:07,,,Documentacion,"Autoevaluacion MoProSoft y CMMI; borrador de ENTREGA E3","Reconstruido de git: fin = hora del commit 4a94ad5 (rama calidad-e3). Inicio, duracion e interrupciones no registrados"
+2026-11-26,,00:32,,,Codigo,"Arreglo del DENUE por cambio de encabezados (defecto D12)","Reconstruido de git: fin = hora del commit 914774e. Inicio, duracion e interrupciones no registrados"
+2026-11-26,,00:49,,,Documentacion,"CLAUDE.md con decisiones, equipo, fechas y flujo","Reconstruido de git: fin = hora del commit 2e1a6b2. Inicio, duracion e interrupciones no registrados"
+2026-11-26,,15:59,,,Documentacion,"Correcciones a la revision entre pares y auditoria de E3","Reconstruido de git: fin = hora del commit bfb06c5. Inicio, duracion e interrupciones no registrados"
+2026-11-26,,16:31,,,Codigo,"Requirements propio del tablero para Streamlit Community Cloud","Reconstruido de git: fin = hora del commit 5f149b8. Inicio, duracion e interrupciones no registrados"
+2026-11-30,,,,,Codigo,"Publicacion del tablero en Streamlit Community Cloud","Hecho el 30-nov; horario no registrado"
+2026-11-30,17:03,17:30,,,Postmortem,"Cierre de auditoria, retrospectiva PSP, relatoria E3, ficha de entrega, merge y tag e3","Inicio aprox. = hora en que se guardo E3.txt; fin = commit de cierre previo al tag e3. Interrupciones no registradas, por eso no hay delta. Sesion con asistente IA"

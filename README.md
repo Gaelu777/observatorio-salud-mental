@@ -4,6 +4,8 @@ Proyecto integrador. Observatorio que captura datos públicos oficiales de forma
 
 **Pregunta detonadora:** ¿Cómo evoluciona la necesidad de atención en salud mental en Colima y en qué zonas hay menos oferta de consultorios de psicología?
 
+**Tablero publicado:** https://observatorio-salud-mental-vyrgymlplzflapp2qsupak.streamlit.app/
+
 | Entrega | Documentos |
 |---|---|
 | E0 | [`docs/E0/propuesta.md`](docs/E0/propuesta.md) · [`docs/E0/ENTREGA.md`](docs/E0/ENTREGA.md) |
@@ -18,7 +20,7 @@ Proyecto integrador. Observatorio que captura datos públicos oficiales de forma
 pip install -r requirements-dev.txt          # Python 3.11+
 python src/plata.py && python src/oro.py && python src/geoespacial.py   # Bronce -> Plata -> Oro
 python src/pronostico.py && python src/multivariado.py && python src/diccionario_oro.py
-streamlit run tablero/app.py                 # tablero en http://localhost:8501
+streamlit run tablero/app.py                 # tablero local en http://localhost:8501
 pytest --cov                                 # pruebas (incluye reproducibilidad completa)
 ```
 

@@ -20,7 +20,7 @@ Leyenda: ✔ hecho · ◐ parcial · ⏳ pendiente
 | Matriz multivariada (≥ 5 variables) y normalidad multivariada | 15 | 65 localidades × 8 variables, matrices de covarianzas y correlaciones, Mardia (asimetría y curtosis) y Q-Q de Mahalanobis: [`multivariado.md`](multivariado.md) §1–2, [`02_qq_mahalanobis.png`](multivariado/02_qq_mahalanobis.png) | ✔ |
 | Componentes principales | 35 | PCA sobre correlaciones (estandarizado), sedimentación, varianza explicada, cargas y biplot. CP1 "Urbanización y acceso a psicólogos", CP2 "Vulnerabilidad del hogar": [`multivariado.md`](multivariado.md) §3–4, [`04_biplot.png`](multivariado/04_biplot.png) | ✔ |
 | MANOVA | 25 | Wilks y Pillai para zona (2 grupos) y nivel de oferta (3 grupos), M de Box, permutación y por qué no es lo mismo que varios ANOVA: [`multivariado.md`](multivariado.md) §5 | ✔ |
-| Mapa en el tablero | 15 | Pestaña del mapa en [`tablero/app.py`](../../tablero/app.py) con su interpretación para la cliente | ◐ Funciona en local (`streamlit run tablero/app.py`); falta publicarlo en Streamlit Community Cloud (hallazgo A-03, abierto) |
+| Mapa en el tablero | 15 | Pestaña del mapa en [`tablero/app.py`](../../tablero/app.py) con su interpretación para la cliente | ✔ Publicado en Streamlit Community Cloud: https://observatorio-salud-mental-vyrgymlplzflapp2qsupak.streamlit.app/ |
 
 **Reproducir:** `python src/multivariado.py` (unos 25 s). La prueba `test_multivariado_reproducible` comprueba el resultado.
 
@@ -28,7 +28,7 @@ Leyenda: ✔ hecho · ◐ parcial · ⏳ pendiente
 
 | Criterio | Puntos | Evidencia | Estado |
 |---|---|---|---|
-| Cierre de la auditoría | 30 | La auditoría cruzada de E2 no se asignó; se sustituyó con una auditoría interna ISO/IEC 25010 y 25012 ([`auditoria-interna.md`](auditoria-interna.md)) y la revisión entre pares ([`revision-pares.md`](revision-pares.md)). Cierre de los 7 hallazgos con severidad, acción, evidencia y estado: [`cierre-auditoria.md`](cierre-auditoria.md). **0 críticos abiertos** | ✔ (1 hallazgo mayor sigue abierto: A-03) |
+| Cierre de la auditoría | 30 | La auditoría cruzada de E2 no se asignó; se sustituyó con una auditoría interna ISO/IEC 25010 y 25012 ([`auditoria-interna.md`](auditoria-interna.md)) y la revisión entre pares ([`revision-pares.md`](revision-pares.md)). Cierre de los 7 hallazgos con severidad, acción, evidencia y estado: [`cierre-auditoria.md`](cierre-auditoria.md). **0 críticos abiertos** | ✔ (4 cerrados, 2 aceptados con riesgo declarado, 0 abiertos) |
 | Modelos de proceso | 25 | Autoevaluación MoProSoft y CMMI con brechas concretas, y tabla comparativa de ISO 9001, MoProSoft, SPICE, CMMI y PSP/TSP: [`modelos-proceso.md`](modelos-proceso.md) | ✔ |
 | Retrospectiva PSP | 25 | Defectos por tipo y fase, rendimiento de las revisiones (91.7 %), completitud del registro y acciones para E4: [`retrospectiva-psp.md`](retrospectiva-psp.md). La exactitud de las estimaciones no se puede medir porque no se registraron estimados | ◐ |
 | Tendencias | 10 | Observabilidad de datos aplicada al observatorio: [`tendencias.md`](tendencias.md) | ✔ |
@@ -59,7 +59,7 @@ Leyenda: ✔ hecho · ◐ parcial · ⏳ pendiente
 
 - [ ] La CI está en verde en el commit del tag.
 - [x] No hay archivos de Bronce modificados a mano (`git diff main...entrega-e3 -- data/bronce` está vacío).
-- [ ] Hay una entrada nueva en el PSP de cada integrante. Gael: D12 en defectos, **pero faltan sus horas desde el 24-nov**. Luis: revisión y auditoría del 26-nov.
+- [ ] Hay una entrada nueva en el PSP de cada integrante. Gael: D12 en defectos y sesiones del 24 al 30-nov (reconstruidas con las horas de los commits). Luis: revisión y auditoría del 26-nov.
 - [x] Todas las rutas de esta ficha existen (verificado con un script el 2026-11-30).
 - [x] No hay datos personales: solo agregados del INEGI y establecimientos sin nombre ni teléfono.
 - [ ] No hay credenciales (lo confirma el job `secretos` de la CI).

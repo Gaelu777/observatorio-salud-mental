@@ -18,7 +18,7 @@ Estado al 2026-11-24.
 | RF-04 | Todo registro de Bronce termina en Plata **o** en cuarentena con su motivo: `bronce = plata + cuarentena`. | Rúbrica E1, OC2 | `src/plata.py` (Pandera) | `test_puerta_calidad_cuarentena` y `resumen_plata.json` (`oc2_sin_perdida`) | ✔ |
 | RF-05 | Cada fila de Oro se puede rastrear hasta un archivo y una fila de Bronce. | Rúbrica E2 (linaje) | `data/oro/linaje_oro.csv` | `src/verificar_linaje.py` detiene el pipeline si falla; `test_linaje_completo` | ✔ 652/652 |
 | RF-06 | El sistema publica un pronóstico de 12 meses con un intervalo del 95 %, elegido por el menor RMSE en datos de prueba. | Rúbrica E1 | `src/pronostico.py` | `test_pronostico_reproducible` (comprueba límites ≤ pronóstico ≤ límites y que no haya negativos) | ✔ |
-| RF-07 | El tablero muestra el pronóstico, el mapa de oferta y el mapa de componentes principales, cada uno con una frase de interpretación para la cliente. | Rúbrica E1/E2/E3 | `tablero/app.py` | `test_tablero_carga_sin_errores` y revisión visual | ✔ local; falta publicarlo |
+| RF-07 | El tablero muestra el pronóstico, el mapa de oferta y el mapa de componentes principales, cada uno con una frase de interpretación para la cliente. | Rúbrica E1/E2/E3 | `tablero/app.py` | `test_tablero_carga_sin_errores` y revisión visual | ✔ publicado en Streamlit Community Cloud (2026-11-30): https://observatorio-salud-mental-vyrgymlplzflapp2qsupak.streamlit.app/ |
 | RF-08 | Toda columna de Oro está documentada en el diccionario. | Rúbrica E1 | `src/diccionario_oro.py` | El script falla si encuentra una columna sin descripción; `test_diccionario_documenta_todo` | ✔ |
 
 ## No funcionales
