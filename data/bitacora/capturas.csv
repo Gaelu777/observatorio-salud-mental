@@ -26,3 +26,4 @@ run_id,intento,evento,tipo,inicio_utc,fin_utc,duracion_seg,estado
 49908992756,1,schedule,diaria,2026-12-16T21:27:00Z,2026-12-16T21:27:46Z,46,success
 50122187837,1,schedule,diaria,2026-12-17T18:07:58Z,2026-12-17T18:08:43Z,45,success
 50354751246,1,schedule,diaria,2026-12-18T17:55:52Z,2026-12-18T17:56:33Z,41,success
+50516914269,1,schedule,diaria,2026-12-19T17:23:48Z,2026-12-19T17:24:32Z,44,success
